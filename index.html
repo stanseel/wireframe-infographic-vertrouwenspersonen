@@ -29,10 +29,8 @@
 
   .team{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;align-items:start}
   @media (max-width:640px){.team{grid-template-columns:repeat(2,1fr)}}
-  .person{border:0;padding:0;text-align:center}
+  .person{text-align:center}
   .person .img{aspect-ratio:1}
-  .bio{display:none;font-size:12px;border:1px dashed #999;padding:.4rem;margin-top:.25rem}
-  .person[aria-expanded="true"] .bio{display:block}
 
   details{border-top:1px solid #bbb}
   summary{cursor:pointer;padding:.6rem 0}
@@ -127,11 +125,10 @@
   })));
   const team = document.getElementById('team');
   for (let i = 1; i <= 5; i++) {
-    const b = document.createElement('button');
-    b.className = 'person'; b.setAttribute('aria-expanded', 'false');
-    b.innerHTML = '<div class="img">foto</div><div>Naam ' + i + '</div><div class="bio">Vertrouwenspersoon. Korte voorstelling volgt.</div>';
-    b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
-    team.appendChild(b);
+    const d = document.createElement('div');
+    d.className = 'person';
+    d.innerHTML = '<div class="img">foto</div><div>Naam ' + i + '</div>';
+    team.appendChild(d);
   }
 </script>
 </body>

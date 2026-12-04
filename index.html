@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wireframe – interactieve infographic</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#333;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+  button{font:inherit;color:inherit;background:none;cursor:pointer}
+  .page{max-width:960px;margin:0 auto;padding:1.5rem}
+  section{border:1px solid #999;padding:1.25rem;margin-bottom:1rem}
+  h1,h2,h3{font-weight:normal;margin:0 0 .75rem}
+  h1{font-size:1.5rem} h2{font-size:1.15rem} h3{font-size:1rem}
+  .ph{color:#888}
+  .line{height:10px;background:#ddd;margin:.5rem 0}
+  .line.s{width:60%}
+  .img{background:#eee;border:1px solid #bbb;display:grid;place-items:center;color:#888;font-size:12px}
+
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+  @media (max-width:640px){.tabs{grid-template-columns:1fr}}
+  .tab{border:1px solid #999;padding:.75rem;text-align:left}
+  .tab[aria-selected="true"]{border:2px solid #333}
+  .panel{border:1px dashed #999;padding:1rem;margin-top:.5rem;min-height:140px}
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  @media (max-width:640px){.cols{grid-template-columns:1fr}}
+  .box{border:1px solid #bbb;padding:.75rem}
+  .btn{display:inline-block;border:1px solid #333;padding:.4rem .8rem;margin-top:.5rem}
+
+  .team{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;align-items:start}
+  @media (max-width:640px){.team{grid-template-columns:repeat(2,1fr)}}
+  .person{border:0;padding:0;text-align:center}
+  .person .img{aspect-ratio:1}
+  .bio{display:none;font-size:12px;border:1px dashed #999;padding:.4rem;margin-top:.25rem}
+  .person[aria-expanded="true"] .bio{display:block}
+
+  details{border-top:1px solid #bbb}
+  summary{cursor:pointer;padding:.6rem 0}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section>
+    <div class="img" style="width:110px;height:36px;margin-bottom:1rem">logo</div>
+    <h1>Team van vertrouwenspersonen</h1>
+    <div class="line s"></div>
+  </section>
+
+  <section>
+    <h2>[ Stappen ]</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1">1. Waarvoor kan je bij ons terecht?</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2">2. Wat doen we?</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3">3. Wat mag je verwachten?</button>
+    </div>
+    <div class="panel" id="p1" role="tabpanel">
+      <span class="ph">[ inhoud stap 1 ]</span>
+      <div class="line"></div><div class="line"></div><div class="line s"></div>
+    </div>
+    <div class="panel" id="p2" role="tabpanel" hidden>
+      <span class="ph">[ inhoud stap 2 ]</span>
+      <div class="cols" style="margin-top:.5rem">
+        <div class="box">Wel<div class="line"></div><div class="line s"></div></div>
+        <div class="box">Niet<div class="line"></div><div class="line s"></div></div>
+      </div>
+    </div>
+    <div class="panel" id="p3" role="tabpanel" hidden>
+      <span class="ph">[ inhoud stap 3 ]</span>
+      <div class="line"></div><div class="line s"></div>
+      <span class="btn">[ knop ]</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>[ Wie zijn we? ]</h2>
+    <div class="team" id="team"></div>
+  </section>
+
+  <section>
+    <h2>[ Afspraak maken ]</h2>
+    <div class="cols">
+      <div class="box">Op campus<div class="line s"></div><span class="btn">[ knop ]</span></div>
+      <div class="box">Online<div class="line s"></div><span class="btn">[ knop ]</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>[ FAQ ]</h2>
+    <details><summary>Vraag 1</summary><div class="line"></div><div class="line s"></div></details>
+    <details><summary>Vraag 2</summary><div class="line"></div><div class="line s"></div></details>
+    <details><summary>Vraag 3</summary><div class="line"></div><div class="line s"></div></details>
+    <details><summary>…</summary><div class="line s"></div></details>
+  </section>
+
+  <section>
+    <h2>[ Noodnummers ]</h2>
+    <div class="line"></div><div class="line s"></div>
+  </section>
+
+</main>
+<script>
+  const tabs = [...document.querySelectorAll('.tab')];
+  tabs.forEach(t => t.addEventListener('click', () => tabs.forEach(x => {
+    x.setAttribute('aria-selected', x === t);
+    document.getElementById(x.getAttribute('aria-controls')).hidden = x !== t;
+  })));
+  const team = document.getElementById('team');
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement('button');
+    b.className = 'person'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = '<div class="img">foto</div><div>Naam ' + i + '</div><div class="bio">[ korte voorstelling ]</div>';
+    b.onclick = () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+    team.appendChild(b);
+  }
+</script>
+</body>
+</html>
